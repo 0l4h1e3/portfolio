@@ -1,0 +1,202 @@
+section.contact {
+    display: flex;
+    align-items: flex-start;
+    text-align: center;
+    background: transparent;
+    max-height: 1080px;
+    overflow-x: clip
+        /* 추가: 배경이 커질 때 가로 스크롤 방지 */
+}
+
+section.contact::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset: auto -2% -2%;
+    height: min(102vh, 1100px);
+    background-image: url('/portfolio/img/overlay3.png');
+    background-position: center bottom;
+    background-size: 100% auto;
+    background-repeat: repeat-x;
+    transform-origin: 50% 100%;
+    animation: seaGloop 9s ease-in-out infinite;
+    will-change: transform;
+    pointer-events: none
+}
+
+/* 바닷속 배경이 숨쉬듯 몽글몽글 움직임 */
+@keyframes seaGloop {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1, 1)
+    }
+
+    25% {
+        transform: translate(-6px, -3px) scale(1.012, 1.02)
+    }
+
+    50% {
+        transform: translate(0, 2px) scale(.996, 1.006)
+    }
+
+    75% {
+        transform: translate(6px, -2px) scale(1.012, 1.014)
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section.contact::after {
+        animation: none
+    }
+}
+
+.contact .wrap {
+    position: relative;
+    z-index: 1;
+}
+
+.contact .inner {
+    max-width: 1440px;
+    min-height: 800px;
+    transform: translateY(-50px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact .sec-head {
+    width: 100%;
+    margin: 0 0 10px;
+}
+
+.contact .sec-head .eyebrow {
+    text-align: left
+}
+
+.contact .sec-head h2 {
+    font-size: clamp(56px, 7vw, 92px);
+    background: linear-gradient(#79b4e8, #15549c);
+    color: transparent;
+    background-clip: text
+}
+
+.contact .contact-sub {
+    max-width: none;
+    margin-inline: auto;
+    color: #2673c0
+}
+
+.contact-lead {
+    color: #2673c0
+}
+
+.contact-name {
+    display: grid;
+    margin: 20px 0 0;
+    color: #1f72ca;
+    text-align: center;
+    line-height: 1.25
+}
+
+.contact-name strong {
+    font-size: 28px
+}
+
+.contact-name span {
+    font: 500 15px var(--f-display)
+}
+
+#contact address.contact {
+    display: inline-grid;
+    max-width: 100%;
+    margin: 30px auto 0;
+    padding: 20px 36px;
+    border-radius: 20px;
+    background: rgba(168, 216, 248, .66);
+    box-shadow: 0 2px 8px rgba(14, 42, 79, .22);
+    text-align: left;
+    font-style: normal;
+}
+
+#contact address.contact dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px 12px;
+    margin: 0
+}
+
+#contact address.contact dt {
+    color: var(--ink);
+    font: 500 12px/1 var(--f-display);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    align-self: center
+}
+
+#contact address.contact dd {
+    margin: 0
+}
+
+#contact address.contact a {
+    color: inherit;
+    font: 500 clamp(18px, 1vw, 24px)/1.3 var(--f-display);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+#contact address.contact a:hover {
+    color: #1f72ca;
+}
+
+.contact .foot {
+    margin-top: 90px;
+    text-align: left
+}
+
+/* 바닥에서 올라오는 작은 거품 */
+.contact .bubbles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none
+}
+
+.contact .rise {
+    position: absolute;
+    left: var(--x);
+    bottom: 0;
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    opacity: 0;
+    background: radial-gradient(circle at 32% 28%, #fff 0 12%, rgba(255, 255, 255, .2) 38%, rgba(150, 205, 255, .35) 72%, rgba(255, 255, 255, .55));
+    box-shadow: inset 0 0 6px #fff, 0 2px 8px rgba(40, 110, 190, .2);
+    animation: riseUp var(--d) ease-in forwards
+}
+
+@keyframes riseUp {
+    0% {
+        transform: translate(0, 0) scale(.6);
+        opacity: 0
+    }
+
+    10% {
+        opacity: .9
+    }
+
+    50% {
+        transform: translate(var(--sway), calc(var(--h) * -.5)) scale(1)
+    }
+
+    85% {
+        opacity: .7
+    }
+
+    100% {
+        transform: translate(calc(var(--sway) * -1), calc(var(--h) * -1)) scale(1.05);
+        opacity: 0
+    }
+}

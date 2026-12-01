@@ -1,0 +1,391 @@
+/* Shared 1440 x 800 content canvas. */
+.wrap {
+    width: min(1440px, calc(100% - var(--ruler-w) - 16px));
+    height: 800px;
+    min-height: 800px;
+    display: flex;
+    align-items: flex-start;
+    margin: 50px 0 !important;
+    margin-left: max(var(--ruler-w), calc((100% - 1440px) / 2)) !important;
+    padding: 0 16px
+}
+
+.inner {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    height: 800px;
+    max-height: 800px;
+    min-height: 0
+}
+
+.eyebrow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0
+}
+
+.sec-head {
+    padding-top: 33px
+}
+
+.sec-head h2 {
+    margin-top: 16px
+}
+
+.home .id-col {
+    padding-top: 33px
+}
+
+.home .inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center
+}
+
+.nav {
+    top: 52px;
+    left: 50%;
+    width: min(1440px, calc(100vw - 32px));
+    max-width: 1440px;
+    min-height: 48px;
+    gap: clamp(18px, 5vw, 72px);
+    padding: 0 16px
+}
+
+.sec {
+    scroll-margin-top: 0px
+}
+
+.about,
+.work,
+.contact {
+    padding: 0
+}
+
+.about .inner,
+.work .inner,
+.contact .inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about .about-grid {
+    flex: 0 0 auto;
+    align-content: start
+}
+
+.about-intro {
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+    justify-content: space-between;
+    padding: 12px 0
+}
+
+.contact .inner {
+    align-items: center
+}
+
+@media(max-width:1000px) {
+    .sec {
+        max-height: none
+    }
+
+    .inner {
+        height: auto;
+        max-height: none
+    }
+
+    .wrap {
+        height: auto;
+        min-height: calc(100vh - 100px);
+        /*         margin: 50px auto !important */
+    }
+
+    .home-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
+    }
+
+    .home-grid .bubble {
+        grid-column: 2;
+        grid-row: 1/3
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr
+    }
+
+    .about .inner,
+    .work .inner,
+    .contact .inner {
+        height: auto;
+        min-height: 1080px
+    }
+
+    .contact .inner {
+        min-height: 0;
+        transform: none
+    }
+
+    .about-body {
+        max-height: 620px
+    }
+
+    .timeline-block p {
+        font-size: clamp(10px, 1.6vw, 14px)
+    }
+}
+
+@media(max-width:900px) {
+    .about-grid {
+        grid-template-columns: 1fr
+    }
+}
+
+@media(max-width:719px) {
+    .cards {
+        grid-template-columns: 1fr
+    }
+}
+
+@media(max-width:620px) {
+    html {
+        scroll-padding-top: 60px
+    }
+
+    .wrap {
+        width: calc(100% - var(--ruler-w) - 12px);
+        height: auto;
+        min-height: 0;
+        margin: 84px 12px 32px auto !important;
+        padding: 0 8px
+    }
+
+    .nav {
+        top: 16px;
+        width: calc(100vw - 24px);
+        gap: 8px 14px;
+        padding: 0 4px
+    }
+
+    .nav a {
+        font-size: clamp(14px, 4vw, 18px);
+        padding: 6px 4px
+    }
+
+    .home .inner {
+        height: auto;
+        min-height: 780px
+    }
+
+    .home-grid {
+        grid-template-columns: 1fr;
+        text-align: center
+    }
+
+    .home-grid .bubble {
+        grid-column: auto;
+        grid-row: auto;
+        order: -1;
+        width: min(80%, 360px)
+    }
+
+    .about .inner,
+    .work .inner,
+    .contact .inner {
+        min-height: 0;
+        padding-block: 18px
+    }
+
+    .about-grid,
+    .work-layout {
+        grid-template-columns: 1fr
+    }
+
+    .about-intro {
+        min-height: 300px
+    }
+
+    .about .facts {
+        grid-template-columns: 58px minmax(0, 1fr);
+        gap: 6px 10px
+    }
+
+    .about .facts dd {
+        grid-column: 2
+    }
+
+    .about-body {
+        height: 560px;
+        max-height: 560px;
+        padding: 32px
+    }
+
+    .timeline-block {
+        margin-bottom: 6px
+    }
+
+    .timeline-block p {
+        white-space: normal
+    }
+
+    .skill-icons img {
+        width: 42px;
+        height: 42px
+    }
+
+    .project-panel {
+        max-height: 460px
+    }
+
+    #contact address.contact {
+        margin-top: 24px;
+        padding: 12px 18px
+    }
+
+    .contact .foot {
+        margin-top: 50px
+    }
+}
+
+@media(max-width:480px) {
+    #contact address.contact a {
+        font-size: 16px
+    }
+}
+
+@media(max-height:700px) {
+    .contact .foot {
+        margin-top: 20px
+    }
+}
+
+@media(pointer:coarse) {
+
+    .jelly,
+    .trail {
+        display: none
+    }
+}
+
+/* User-provided transition PNGs follow their displayed order; foreground color washes preserve the adjacent page colors. */
+/* One document-wide color ramp prevents the page backgrounds from restarting at each section. */
+body {
+    position: relative;
+    isolation: isolate;
+    background: transparent
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, #DFEEF7 0%, #BEDCF0 18%, #BEDCF0 27%, #75A8D1 43%, #3B74AA 49%, #135BA8 54%, #135BA8 73%, #8CB9D8 80%, #BEDCF0 89%, #DFEEF7 100%)
+}
+
+.home,
+.about,
+.work,
+.contact {
+    background: transparent
+}
+
+.page-transition {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none
+}
+
+.page-transition::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    pointer-events: none
+}
+
+.page-transition::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none
+}
+
+.page-transition::before,
+.page-transition::after {
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%)
+}
+
+.transition-home-about {
+    height: clamp(80px, 10vw, 70px)
+}
+
+.transition-home-about::before {
+    background-image: url('/portfolio/img/water_transition_1.png');
+    opacity: 60%;
+}
+
+.transition-home-about::after {
+    background: linear-gradient(180deg, #BEDCF0 0%, rgba(190, 220, 240, 0) 38%), linear-gradient(0deg, #BEDCF0 0%, rgba(190, 220, 240, 0) 38%);
+}
+
+.transition-about-works {
+    height: clamp(150px, 11.95vw, 227px);
+}
+
+.transition-about-works::before {
+    background-image: url('/portfolio/img/water_transition_2.png');
+    opacity: 20%;
+}
+
+.transition-works-contact {
+    height: clamp(160px, 18.3vw, 351px)
+}
+
+.transition-works-contact::before {
+    background-image: url('/portfolio/img/water_transition_3.png')
+}
+
+
+.about::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('/portfolio/img/overlay1.png') center/cover no-repeat;
+    opacity: .55;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 82%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 82%, transparent 100%)
+}
+
+.work::before {
+    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%)
+}
+
+section.contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('/portfolio/img/overlay1.png') center/cover no-repeat;
+    opacity: .55;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 78%, transparent 100%)
+}

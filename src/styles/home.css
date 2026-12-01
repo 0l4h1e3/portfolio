@@ -1,0 +1,80 @@
+﻿.home {
+    min-height: min(100vh, 1080px);
+    padding-top: 0;
+    background: transparent
+}
+
+.home .inner {
+    max-width: 1440px
+}
+
+.home-grid {
+    grid-template-columns: minmax(200px, .55fr) minmax(0, 732px) minmax(270px, .8fr);
+    gap: 24px
+}
+
+.bubble .photo {
+    inset: 8%;
+    translate: var(--fx, 0px) var(--fy, 0px);
+    animation: photo-float 4s ease-in-out infinite alternate;
+}
+
+.bubble::before {
+    translate: var(--fx, 0px) var(--fy, 0px);
+    animation: frame-float 4s ease-in-out infinite alternate;
+    background-image: url('/portfolio/img/profile-frame.png')
+}
+
+@keyframes frame-float {
+    from {
+        transform: translate(-50%, -50%);
+    }
+
+    to {
+        transform: translate(-50%, calc(-50% - 8px));
+    }
+}
+
+@keyframes photo-float {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-6px);
+    }
+}
+
+.home .name {
+    font-size: clamp(64px, 8vw, 112px);
+    line-height: 1.02
+}
+
+.statement {
+    text-align: left
+}
+
+.statement .tagline span:nth-child(2) {
+    padding-left: 1em
+}
+
+.statement .tagline span:nth-child(3) {
+    padding-left: 0
+}
+
+.home::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('/portfolio/img/Home.png') center/cover no-repeat;
+    opacity: .5;
+    mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+    pointer-events: none
+}
+
+/* 물방울 마우스 반응: 프레임(큰 물방울 이미지)이 살짝 따라 움직임 (main.js 가 --fx/--fy 를 갱신) */
+.bubble::before {
+    translate: var(--fx, 0px) var(--fy, 0px)
+}
